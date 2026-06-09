@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SwissGha Homes | Hotel & Retreat Booking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+  </head>
+  <body>
+    <div class="site-shell">
+      <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <img class="brand-logo" data-brand-logo src="logo.png" alt="SwissGha Homes">
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="rooms.html">Rooms</a></li>
+              <li class="nav-item"><a class="nav-link" href="index.html#retreats">Retreats & Conferences</a></li>
+              <li class="nav-item"><a class="nav-link" href="index.html#gallery">Gallery</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+              <li class="nav-item"><a class="btn btn-primary ms-lg-2" href="rooms.html"><i data-lucide="calendar"></i>Book Now</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <main class="main-content">
+        <header class="hero">
+          <div class="container hero-content">
+            <p class="section-kicker">SwissGha Hotel & Retreat</p>
+            <h1>Stay, Retreat, and Relax at SwissGha Homes</h1>
+            <p>Your best experience guaranteed. Premium hotel rooms, quiet retreat spaces, and direct booking support for guests, teams, and conference groups.</p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a class="btn btn-gold" href="#bookingSearch"><i data-lucide="calendar"></i>Check Availability</a>
+              <a class="btn btn-outline-light" data-whatsapp-default="Hello SwissGha Homes, I would like to check room availability." target="_blank" rel="noopener"><i data-lucide="message-circle"></i>Chat on WhatsApp</a>
+            </div>
+
+            <form class="booking-panel booking-search-form" id="bookingSearch">
+              <div class="row g-3 align-items-end">
+                <div class="col-12 col-md-6 col-lg">
+                  <label class="form-label" for="homeCheckIn">Check-in</label>
+                  <input class="form-control" type="date" id="homeCheckIn" name="checkIn" data-default-today="true" required>
+                </div>
+                <div class="col-12 col-md-6 col-lg">
+                  <label class="form-label" for="homeCheckOut">Check-out</label>
+                  <input class="form-control" type="date" id="homeCheckOut" name="checkOut" data-default-tomorrow="true" required>
+                </div>
+                <div class="col-6 col-md-4 col-lg">
+                  <label class="form-label" for="homeAdults">Adults</label>
+                  <input class="form-control" type="number" id="homeAdults" name="adults" min="1" value="1" required>
+                </div>
+                <div class="col-6 col-md-4 col-lg">
+                  <label class="form-label" for="homeChildren">Children</label>
+                  <input class="form-control" type="number" id="homeChildren" name="children" min="0" value="0">
+                </div>
+                <div class="col-12 col-md-4 col-lg">
+                  <label class="form-label" for="homeRooms">Rooms</label>
+                  <input class="form-control" type="number" id="homeRooms" name="rooms" min="1" value="1" required>
+                </div>
+                <div class="col-12 col-lg-auto">
+                  <button class="btn btn-primary w-100" type="submit"><i data-lucide="search"></i>Check Availability</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </header>
+
+        <section class="quick-strip">
+          <div class="container">
+            <div class="row">
+              <div class="col-6 col-lg-3"><div class="quick-strip-item"><i data-lucide="bed"></i>Hotel Rooms</div></div>
+              <div class="col-6 col-lg-3"><div class="quick-strip-item"><i data-lucide="users"></i>Retreat Groups</div></div>
+              <div class="col-6 col-lg-3"><div class="quick-strip-item"><i data-lucide="credit-card"></i>Deposit Booking</div></div>
+              <div class="col-6 col-lg-3"><div class="quick-strip-item"><i data-lucide="phone"></i>Direct Support</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-pad">
+          <div class="container">
+            <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 mb-4">
+              <div>
+                <p class="section-kicker">Featured rooms</p>
+                <h2 class="section-title mb-0">Rooms ready for stays and retreats</h2>
+              </div>
+              <a class="btn btn-outline-primary" href="rooms.html">View All Rooms</a>
+            </div>
+            <div class="row g-4" id="featuredRooms"></div>
+          </div>
+        </section>
+
+        <section class="section-pad section-soft" id="retreats">
+          <div class="container">
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-6">
+                <p class="section-kicker">Retreats & conferences</p>
+                <h2 class="section-title">A polished base for teams, churches, and private groups</h2>
+                <p class="section-lead">Pair comfortable rooms with focused meeting time, dining support, quiet outdoor space, and direct coordination for your group arrival.</p>
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                  <a class="btn btn-primary" href="rooms.html"><i data-lucide="bed"></i>Book Guest Rooms</a>
+                  <a class="btn btn-outline-primary" data-whatsapp-default="Hello SwissGha Homes, I would like to ask about retreat and conference packages." target="_blank" rel="noopener"><i data-lucide="message-circle"></i>Ask About Packages</a>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="image-band">
+                  <img src="conferencehall.jpg" alt="Conference room arranged for a retreat">
+                  <div class="image-band-content">
+                    <h3 class="h4 fw-bold mb-1">Guest rooms plus meeting support</h3>
+                    <p class="mb-0">Simple coordination for focused group stays.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-pad">
+          <div class="container">
+            <div class="mb-4">
+              <p class="section-kicker">Facilities</p>
+              <h2 class="section-title">Comforts guests expect</h2>
+            </div>
+            <div class="facility-grid">
+              <div class="feature-card"><i data-lucide="wifi"></i><h3>Wi-Fi</h3><p>Reliable connection for work, calls, and streaming.</p></div>
+              <div class="feature-card"><i data-lucide="coffee"></i><h3>Breakfast</h3><p>Morning meals for guests and group stays.</p></div>
+              <div class="feature-card"><i data-lucide="wind"></i><h3>Air Conditioning</h3><p>Cool, quiet rooms for restful nights.</p></div>
+              <div class="feature-card"><i data-lucide="map-pin"></i><h3>Accessible Location</h3><p>Easy contact and arrival coordination.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-pad section-soft">
+          <div class="container">
+            <div class="row g-4">
+              <div class="col-lg-5">
+                <p class="section-kicker">Why book directly</p>
+                <h2 class="section-title">Clear rates and faster help</h2>
+              </div>
+              <div class="col-lg-7">
+                <div class="row g-3">
+                  <div class="col-md-6"><div class="feature-card"><i data-lucide="wallet"></i><h3>Deposit Hold</h3><p>Secure your booking with a 30% deposit and pay the balance at the hotel.</p></div></div>
+                  <div class="col-md-6"><div class="feature-card"><i data-lucide="phone"></i><h3>Direct Contact</h3><p>Reach the hotel team on WhatsApp before or after booking.</p></div></div>
+                  <div class="col-md-6"><div class="feature-card"><i data-lucide="check-circle"></i><h3>Room Type Availability</h3><p>Guests see available room types without exposing exact room numbers.</p></div></div>
+                  <div class="col-md-6"><div class="feature-card"><i data-lucide="calendar"></i><h3>Date-Based Search</h3><p>Pricing, deposit, and balance update from the selected stay dates.</p></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-pad" id="gallery">
+          <div class="container">
+            <div class="mb-4">
+              <p class="section-kicker">Gallery</p>
+              <h2 class="section-title">A calm place to arrive</h2>
+            </div>
+            <div class="gallery-grid">
+              <img src="entrance.jpg" alt="SwissGha Homes entrance">
+              <img src="conferencehall.jpg" alt="SwissGha Homes conference hall">
+              <img src="liveband.jpg" alt="Live band event at SwissGha Homes">
+            </div>
+          </div>
+        </section>
+
+        <section class="section-pad section-soft">
+          <div class="container">
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-7">
+                <p class="section-kicker">Contact</p>
+                <h2 class="section-title">Speak with SwissGha Homes</h2>
+                <p class="section-lead">For room questions, retreat stays, arrival support, and direct booking help.</p>
+              </div>
+              <div class="col-lg-5">
+                <div class="contact-box">
+                  <p class="icon-line mb-3"><i data-lucide="phone"></i><span data-hotel-phone></span></p>
+                  <p class="icon-line mb-3"><i data-lucide="mail"></i><span data-hotel-email></span></p>
+                  <p class="icon-line mb-3"><i data-lucide="message-circle"></i><span data-hotel-whatsapp></span></p>
+                  <p class="icon-line mb-4"><i data-lucide="map-pin"></i><span data-hotel-location></span></p>
+                  <a class="btn btn-primary w-100" data-whatsapp-default="Hello SwissGha Homes, I would like to make an inquiry." target="_blank" rel="noopener"><i data-lucide="message-circle"></i>Chat on WhatsApp</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <h2 class="h4">SwissGha Hotel & Retreat</h2>
+              <p>Your best experience guaranteed. Premium rooms, retreat stays, conference guest support, and direct booking assistance.</p>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <h3 class="h6">Other SwissGha Services</h3>
+              <ul class="list-unstyled mb-0">
+                <li>Real Estate</li>
+                <li>Renewable Energy</li>
+              </ul>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+              <h3 class="h6">Contact</h3>
+              <p class="mb-1"><i data-lucide="phone"></i> <span data-hotel-phone></span></p>
+              <p class="mb-1"><i data-lucide="mail"></i> <span data-hotel-email></span></p>
+              <p class="mb-1"><i data-lucide="message-circle"></i> <span data-hotel-whatsapp></span></p>
+              <p class="mb-0"><i data-lucide="map-pin"></i> <span data-hotel-location></span></p>
+            </div>
+          </div>
+          <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+            <span>&copy; <span data-footer-year></span> SwissGha Homes.</span>
+            <span class="d-flex flex-wrap gap-3">
+              <a data-whatsapp-default="Hello SwissGha Homes, I would like to make a booking inquiry." target="_blank" rel="noopener">WhatsApp</a>
+              <a data-facebook-link target="_blank" rel="noopener">Facebook</a>
+            </span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/lucide@1.17.0/dist/umd/lucide.min.js"></script>
+    <script src="https://unpkg.com/convex@1.40.0/dist/browser.bundle.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/rooms.js"></script>
+  </body>
+</html>

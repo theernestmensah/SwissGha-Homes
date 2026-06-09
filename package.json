@@ -1,0 +1,14 @@
+{
+  "name": "swissgha-homes-booking-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static Bootstrap hotel booking MVP with Convex backend functions.",
+  "scripts": {
+    "dev:convex": "convex dev",
+    "seed:rooms": "convex run seed:seedRooms",
+    "serve": "npx http-server . -p 5173"
+  },
+  "dependencies": {
+    "convex": "^1.40.0"
+  }
+}
