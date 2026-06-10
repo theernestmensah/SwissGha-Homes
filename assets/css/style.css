@@ -99,16 +99,18 @@ body.is-scrolled .navbar {
   font-weight: 600;
   font-size: 0.94rem;
   position: relative;
-  transition: color var(--sgh-fast) ease;
+  border-radius: 8px;
+  transition: color var(--sgh-fast) ease, background-color var(--sgh-fast) ease, transform var(--sgh-fast) ease;
 }
 
 .navbar-nav .nav-link::after {
   content: "";
   position: absolute;
-  left: 0.5rem;
-  right: 0.5rem;
-  bottom: 0.2rem;
-  height: 2px;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.3rem;
+  height: 3px;
+  border-radius: 999px;
   background: var(--sgh-gold);
   transform: scaleX(0);
   transform-origin: center;
@@ -118,6 +120,11 @@ body.is-scrolled .navbar {
 .navbar-nav .nav-link.active,
 .navbar-nav .nav-link:hover {
   color: var(--sgh-green);
+  background: rgba(15, 59, 46, 0.055);
+}
+
+.navbar-nav .nav-link:hover {
+  transform: translateY(-1px);
 }
 
 .navbar-nav .nav-link.active::after,
@@ -964,6 +971,23 @@ body.is-scrolled .navbar {
     min-height: 100vh;
     position: sticky;
     top: 0;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .navbar-nav {
+    align-items: flex-start;
+    gap: 0.15rem;
+    padding-top: 0.65rem;
+  }
+
+  .navbar-nav .nav-link {
+    display: inline-flex;
+    width: auto;
+  }
+
+  .navbar-nav .nav-link:hover {
+    transform: translateX(2px);
   }
 }
 

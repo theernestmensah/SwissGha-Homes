@@ -1068,9 +1068,18 @@
   function initActiveNavigation() {
     const currentPage = window.location.pathname.split("/").pop() || "index.html";
     document.querySelectorAll(".navbar-nav .nav-link").forEach((link) => {
-      const linkPage = link.getAttribute("href")?.split("#")[0];
-      if (linkPage === currentPage) {
+      const href = link.getAttribute("href") || "";
+      const [linkPage = "", linkHash = ""] = href.split("#");
+      const normalizedLinkPage = linkPage || "index.html";
+      const currentHash = window.location.hash.replace("#", "");
+      const isSamePage = normalizedLinkPage === currentPage;
+      const isHashMatch = isSamePage && Boolean(linkHash) && currentHash === linkHash;
+      const isPageOnlyMatch = !linkHash && isSamePage && !currentHash;
+
+      if (isHashMatch || isPageOnlyMatch) {
         link.classList.add("active");
+      } else {
+        link.classList.remove("active");
       }
     });
   }
@@ -1091,6 +1100,7 @@
     initContactDetails();
     initContactForm();
     initActiveNavigation();
+    window.addEventListener("hashchange", initActiveNavigation);
     initScrollState();
     refreshIcons();
   });
