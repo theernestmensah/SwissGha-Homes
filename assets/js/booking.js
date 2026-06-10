@@ -63,6 +63,7 @@
       <div class="summary-row"><span>Deposit required</span><span>${utils.formatMoney(amounts.depositAmount)}</span></div>
       <div class="summary-row"><span>Balance at hotel</span><span>${utils.formatMoney(amounts.balanceAmount)}</span></div>
     `;
+    utils.prepareRevealTransitions(target);
   }
 
   function validateBookingForm(data) {

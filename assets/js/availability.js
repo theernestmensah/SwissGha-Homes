@@ -71,6 +71,7 @@
         </div>
       `;
       utils.refreshIcons();
+      utils.prepareRevealTransitions(target);
       return;
     }
 
@@ -87,6 +88,7 @@
       )
       .join("");
     utils.refreshIcons();
+    utils.prepareRevealTransitions(target);
   }
 
   document.addEventListener("DOMContentLoaded", renderAvailability);

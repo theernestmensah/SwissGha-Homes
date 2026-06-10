@@ -32,7 +32,15 @@
   }
 
   function showAdminAuthMessage(title, message) {
-    const target = document.querySelector("#adminAuthStatus") || document.querySelector("#adminSignIn");
+    document.body.classList.remove("admin-auth-pending");
+    document.body.classList.add("admin-auth-ready");
+
+    const target =
+      document.querySelector("#adminAuthStatus") ||
+      document.querySelector("#adminSignIn") ||
+      document.querySelector(".admin-content") ||
+      document.querySelector("main") ||
+      document.body;
     if (!target) return;
 
     target.innerHTML = `
@@ -67,9 +75,10 @@
 
   async function loadClerk() {
     const clerk = await waitForClerk();
-    await clerk.load({
-      ui: { ClerkUI: window.__internal_ClerkUICtor },
-    });
+    const clerkOptions = window.__internal_ClerkUICtor
+      ? { ui: { ClerkUI: window.__internal_ClerkUICtor } }
+      : {};
+    await clerk.load(clerkOptions);
     return clerk;
   }
 
@@ -98,8 +107,38 @@
       if (!clerk.session || typeof clerk.session.getToken !== "function") {
         return null;
       }
-      return await clerk.session.getToken({ template: "convex" });
+
+      try {
+        return await clerk.session.getToken({ template: "convex" });
+      } catch (error) {
+        console.error("Clerk could not provide the Convex JWT token.", error);
+        return null;
+      }
     });
+  }
+
+  function adminErrorMessage(error) {
+    const message = String(error?.message || "");
+
+    if (message.includes("Not authenticated") || message.includes("No auth provider")) {
+      return "Admin access is signed in, but Convex did not receive a valid Clerk token. Check the Clerk JWT template named convex.";
+    }
+
+    if (message.includes("Not authorized")) {
+      return "This signed-in Clerk account is not allowed to manage SwissGha Homes.";
+    }
+
+    return "This admin data could not be loaded. Please refresh or check the live backend connection.";
+  }
+
+  function renderTableError(target, error, colspan) {
+    target.innerHTML = `
+      <tr>
+        <td colspan="${colspan}" class="text-center text-muted py-4">
+          ${utils.escapeHtml(adminErrorMessage(error))}
+        </td>
+      </tr>
+    `;
   }
 
   function mountClerkUserButton(clerk) {
@@ -194,7 +233,21 @@
     const recentRoot = document.querySelector("#recentBookingsTable");
     if (!statsRoot || !recentRoot) return;
 
-    const stats = await api.getDashboardStats();
+    statsRoot.innerHTML = '<div class="col-12"><div class="empty-state">Loading dashboard...</div></div>';
+    recentRoot.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Loading bookings...</td></tr>';
+
+    let stats;
+    try {
+      stats = await api.getDashboardStats();
+    } catch (error) {
+      statsRoot.innerHTML = `<div class="col-12"><div class="empty-state">${utils.escapeHtml(
+        adminErrorMessage(error)
+      )}</div></div>`;
+      renderTableError(recentRoot, error, 8);
+      utils.prepareRevealTransitions(document);
+      return;
+    }
+
     const statCards = [
       ["Total bookings", stats.totalBookings, "dashboard"],
       ["Confirmed", stats.confirmedBookings, "check-circle"],
@@ -224,6 +277,7 @@
 
     recentRoot.innerHTML = renderBookingsRows(stats.recentBookings || [], false);
     utils.refreshIcons();
+    utils.prepareRevealTransitions(document);
   }
 
   function amenitiesFromText(value) {
@@ -264,7 +318,14 @@
     const form = document.querySelector("#roomForm");
     if (!table || !form) return;
 
-    const rooms = await api.getActiveRooms();
+    let rooms;
+    try {
+      rooms = await api.getActiveRooms();
+    } catch (error) {
+      renderTableError(table, error, 6);
+      return;
+    }
+
     table.innerHTML = rooms.length
       ? rooms
           .map(
@@ -299,6 +360,7 @@
       : '<tr><td colspan="6" class="text-center text-muted py-4">No active rooms yet.</td></tr>';
 
     utils.refreshIcons();
+    utils.prepareRevealTransitions(document);
   }
 
   function initRoomsAdmin() {
@@ -405,7 +467,14 @@
 
     const statusFilter = document.querySelector("#bookingStatusFilter")?.value || "all";
     const searchValue = (document.querySelector("#bookingSearch")?.value || "").toLowerCase();
-    const bookings = await api.getAllBookings();
+    let bookings;
+    try {
+      bookings = await api.getAllBookings();
+    } catch (error) {
+      renderTableError(table, error, 8);
+      return;
+    }
+
     const filteredBookings = bookings.filter((booking) => {
       const matchesStatus = statusFilter === "all" || booking.bookingStatus === statusFilter;
       const matchesSearch =
@@ -417,6 +486,7 @@
 
     table.innerHTML = renderBookingsRows(filteredBookings.reverse(), true);
     utils.refreshIcons();
+    utils.prepareRevealTransitions(document);
   }
 
   async function showBookingDetails(bookingCode) {
@@ -523,7 +593,15 @@
     const table = document.querySelector("#blockedDatesTable");
     if (!table) return;
 
-    const [blockedDates, rooms] = await Promise.all([api.getBlockedDates(), api.getActiveRooms()]);
+    let blockedDates;
+    let rooms;
+    try {
+      [blockedDates, rooms] = await Promise.all([api.getBlockedDates(), api.getActiveRooms()]);
+    } catch (error) {
+      renderTableError(table, error, 5);
+      return;
+    }
+
     const roomNames = new Map(rooms.map((room) => [utils.getRoomId(room), room.name]));
 
     table.innerHTML = blockedDates.length
@@ -549,6 +627,7 @@
       : '<tr><td colspan="5" class="text-center text-muted py-4">No blocked dates yet.</td></tr>';
 
     utils.refreshIcons();
+    utils.prepareRevealTransitions(document);
   }
 
   async function initCalendarAdmin() {

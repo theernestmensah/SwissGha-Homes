@@ -11,6 +11,7 @@
     const rooms = await api.getActiveRooms();
     target.innerHTML = rooms.slice(0, 3).map((room) => utils.roomCard(room)).join("");
     utils.refreshIcons();
+    utils.prepareRevealTransitions(target);
   }
 
   async function renderRoomsPage() {
@@ -27,6 +28,7 @@
 
     target.innerHTML = rooms.map((room) => utils.roomCard(room)).join("");
     utils.refreshIcons();
+    utils.prepareRevealTransitions(target);
   }
 
   function renderRoomDetails(room) {
@@ -74,6 +76,7 @@
     );
 
     utils.refreshIcons();
+    utils.prepareRevealTransitions(document.querySelector("#roomDetailPage"));
   }
 
   function fillDetailsFormFromQuery() {

@@ -468,6 +468,11 @@
       ".details-thumb-grid img",
       ".stat-card",
       ".admin-card",
+      ".admin-sidebar a",
+      ".booking-panel",
+      ".summary-row",
+      ".alert",
+      ".table tbody tr",
       ".empty-state",
     ].join(",");
 

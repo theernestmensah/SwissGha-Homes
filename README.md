@@ -13,7 +13,7 @@ Brand slogan: "Your best experience guaranteed."
 - `booking.html` - guest booking form and 30% deposit calculation
 - `payment.html` - Paystack deposit payment with backend verification
 - `confirmation.html` - confirmed booking summary and WhatsApp contact
-- `contact.html` - contact details, form, and map placeholder
+- `contact.html` - contact details, form, and Google Maps embed
 - `admin/` - login, dashboard, rooms, bookings, and blocked dates
 
 ## Local Preview

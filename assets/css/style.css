@@ -631,6 +631,7 @@ body.is-scrolled .navbar {
   gap: 1rem;
   padding: 0.6rem 0;
   border-bottom: 1px solid var(--sgh-border);
+  transition: background-color var(--sgh-fast) ease, transform var(--sgh-fast) ease;
 }
 
 .summary-row:last-child {
@@ -671,6 +672,13 @@ body.is-scrolled .navbar {
   border: 1px solid var(--sgh-border);
   background: #e7ece8;
   overflow: hidden;
+  transition: transform var(--sgh-fast) ease, box-shadow var(--sgh-fast) ease, border-color var(--sgh-fast) ease;
+}
+
+.map-placeholder:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sgh-shadow);
+  border-color: rgba(15, 59, 46, 0.16);
 }
 
 .map-placeholder iframe {
@@ -678,6 +686,11 @@ body.is-scrolled .navbar {
   min-height: 320px;
   border: 0;
   display: block;
+  transition: filter var(--sgh-fast) ease;
+}
+
+.map-placeholder:hover iframe {
+  filter: saturate(1.04) contrast(1.02);
 }
 
 .site-footer {
@@ -720,16 +733,23 @@ body.is-scrolled .navbar {
 
 .admin-auth-pending .admin-shell {
   opacity: 0;
+  transform: translateY(10px);
   pointer-events: none;
+}
+
+.admin-shell {
+  transition: opacity var(--sgh-slow) var(--sgh-ease), transform var(--sgh-slow) var(--sgh-ease);
 }
 
 .admin-auth-ready .admin-shell {
   opacity: 1;
+  transform: translateY(0);
 }
 
 .admin-sidebar {
   background: #0d1915;
   color: #fff;
+  animation: sidebarIn var(--sgh-slow) var(--sgh-ease) both;
 }
 
 .admin-sidebar a {
@@ -762,6 +782,7 @@ body.is-scrolled .navbar {
 
 .admin-content {
   min-height: 100vh;
+  animation: adminContentIn var(--sgh-slow) var(--sgh-ease) both;
 }
 
 .stat-card {
@@ -796,11 +817,12 @@ body.is-scrolled .navbar {
 }
 
 .table tbody tr {
-  transition: background-color var(--sgh-fast) ease;
+  transition: background-color var(--sgh-fast) ease, transform var(--sgh-fast) ease;
 }
 
 .table tbody tr:hover {
   background: rgba(15, 59, 46, 0.035);
+  transform: translateX(2px);
 }
 
 .admin-actions {
@@ -817,6 +839,25 @@ body.is-scrolled .navbar {
   color: var(--sgh-muted);
   background: #fff;
   animation: contentLiftIn var(--sgh-slow) var(--sgh-ease) both;
+}
+
+.alert {
+  animation: contentLiftIn 420ms var(--sgh-ease) both;
+}
+
+.modal.fade .modal-dialog {
+  transform: translateY(18px) scale(0.985);
+  transition: transform var(--sgh-slow) var(--sgh-ease), opacity var(--sgh-slow) var(--sgh-ease);
+}
+
+.modal.show .modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.modal-content {
+  border: 1px solid var(--sgh-border);
+  border-radius: 8px;
+  box-shadow: var(--sgh-shadow);
 }
 
 @keyframes pageFadeIn {
@@ -848,9 +889,33 @@ body.is-scrolled .navbar {
 
 @keyframes contentLiftIn {
   from {
+    opacity: 0;
     transform: translateY(12px);
   }
   to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sidebarIn {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes adminContentIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
     transform: translateY(0);
   }
 }

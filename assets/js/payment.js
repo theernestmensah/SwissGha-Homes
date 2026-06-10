@@ -88,6 +88,7 @@
           : `<div class="alert alert-warning mt-3 mb-0">Online payment is not active yet. Please contact SwissGha Homes to complete your deposit.</div>`
       }
     `;
+    utils.prepareRevealTransitions(target);
 
     if (!paystackReadiness.ready) {
       button.disabled = true;
